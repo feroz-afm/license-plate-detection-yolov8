@@ -180,3 +180,32 @@ license-plate-detection-yolov8/
 ├── CHANGELOG.md
 └── LICENSE
 ```
+
+## ⚠️ Limitations & 🗺️ Roadmap
+
+**Limitations**
+- Training metrics (mAP, PR curve, confusion matrix) were not saved in the uploaded notebook.
+- The output analysis has no ground truth, so it cannot count plates that were missed entirely or false boxes.
+- The model was trained for only 10 epochs at 416 px. Small, distant plates get low confidence or are missed.
+
+**Roadmap**
+- [ ] Retrain for 50+ epochs at 640 px and report mAP50 / mAP50-95 on the test split
+- [ ] ByteTrack tracking to remove flicker and give each plate an ID
+- [ ] OCR (EasyOCR / PaddleOCR) on high-confidence crops, with a large zoomed plate view in the video
+- [ ] Vote on the OCR text across frames for each tracked plate
+- [ ] Bangla plate support (see my [YOLOv9 Bangla license plate project](https://github.com/feroz-afm/Bangla-License-Plate-Detection-using-YOLOv9))
+
+## 📖 References
+1. R. Laroca et al., "A Robust Real-Time Automatic License Plate Recognition Based on the YOLO Detector," *IJCNN 2018*. [arXiv:1802.09567](https://arxiv.org/abs/1802.09567)
+2. S. M. Silva and C. R. Jung, "License Plate Detection and Recognition in Unconstrained Scenarios," *ECCV 2018*.
+3. Z. Xu et al., "Towards End-to-End License Plate Detection and Recognition: A Large Dataset and Baseline," *ECCV 2018*.
+4. H. Moussaoui, N. El Akkad and M. Benslimane, "Enhancing automated vehicle identification by integrating YOLO v8 and OCR techniques for high-precision license plate detection and recognition," *Scientific Reports* 14, 14389, 2024. [doi:10.1038/s41598-024-65272-1](https://doi.org/10.1038/s41598-024-65272-1)
+5. A. Amin, R. Mumtaz, M. J. Bashir and S. M. H. Zaidi, "Next-Generation License Plate Detection and Recognition System using YOLOv8," 2025. [arXiv:2512.16826](https://arxiv.org/abs/2512.16826)
+6. "Efficient License Plate Recognition via Pseudo-Labeled Supervision with Grounding DINO and YOLOv8," 2025. [arXiv:2510.25032](https://arxiv.org/abs/2510.25032)
+7. G. Jocher et al., Ultralytics YOLOv8. [github.com/ultralytics/ultralytics](https://github.com/ultralytics/ultralytics)
+
+## 👤 Author
+**Md Feroz Ahmed** · AI Engineer & Researcher · CSE, Pundra University of Science & Technology
+[GitHub](https://github.com/feroz-afm) · [Kaggle](https://www.kaggle.com/ferozahmedds) · [Portfolio](https://feroz-portfolio-h82y.vercel.app)
+
+Released under the [Apache License 2.0](LICENSE). ⭐ Star the repo if it helped you!
