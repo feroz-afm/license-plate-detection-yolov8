@@ -46,3 +46,17 @@ This project detects vehicle **license plates** in road video. The whole workflo
 
 The project teaches the full object-detection workflow, starting from basic dataset preparation and moving
 toward training and video-based detection.
+
+## 📚 Related Work
+
+| Work | Approach | Result |
+|---|---|---|
+| Laroca et al., IJCNN 2018 | YOLO-based multi-stage ALPR, UFPR-ALPR dataset (4,500 images) | 78.33 % recognition at 35 FPS |
+| Silva & Jung, ECCV 2018 | WPOD-NET, plate detection with rectification | Robust on tilted plates |
+| Xu et al., ECCV 2018 | CCPD dataset (250k+ images), end-to-end RPnet | Large-scale benchmark |
+| Moussaoui et al., Sci. Reports 2024 | YOLOv8 + image processing + OCR | 99 % detection, 98 % recognition |
+| Amin et al., arXiv 2025 | YOLOv8 variants for plates and characters | YOLOv8n: P 0.964, mAP50 0.918 |
+| **This project** | **YOLOv8m on a self-made Roboflow dataset + output-video analysis** | **94.9 % frame coverage, median conf 0.80** |
+
+These works confirm that YOLO detectors are a strong choice for real-time plate detection, and that OCR plus
+temporal voting are the natural next steps. Full comparison: [docs/RELATED_WORK.md](docs/RELATED_WORK.md)
