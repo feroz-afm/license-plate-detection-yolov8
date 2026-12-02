@@ -1,0 +1,9 @@
+# Training settings used in the Kaggle run
+model: yolov8m.pt        # COCO-pretrained YOLOv8 medium, fine-tuned on the custom plate dataset
+epochs: 10
+imgsz: 416
+batch: 16
+project: runs/license_plate_training
+name: yolov8m_license_plate
+# Inference
+conf: 0.25               # minimum confidence for a drawn detection
