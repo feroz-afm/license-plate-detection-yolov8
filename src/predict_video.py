@@ -41,3 +41,24 @@ def run(weights, source, output, conf=0.25):
     cap.release()
     out.release()
     print(f"Saved {output}: {frames} frames, {detections} detections")
+
+
+def to_h264(src, dst):
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg not found")
+    subprocess.run(["ffmpeg", "-y", "-i", str(src), "-vcodec", "libx264", "-pix_fmt", "yuv420p",
+                    "-movflags", "+faststart", str(dst), "-loglevel", "error"], check=True)
+    print(f"Browser-playable copy: {dst}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--weights", required=True)
+    ap.add_argument("--source", required=True)
+    ap.add_argument("--output", default="outputs/license_plate_output.mp4")
+    ap.add_argument("--conf", type=float, default=0.25)
+    ap.add_argument("--h264", action="store_true")
+    args = ap.parse_args()
+    run(args.weights, args.source, args.output, args.conf)
+    if args.h264:
+        to_h264(args.output, Path(args.output).with_name(Path(args.output).stem + "_playable.mp4"))
