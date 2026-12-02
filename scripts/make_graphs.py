@@ -41,3 +41,20 @@ def timeline(frames, fps):
     ax.legend(loc="upper right", ncol=2)
     fig.savefig(OUT / "detections_timeline.png")
     plt.close(fig)
+
+
+def per_frame_distribution(frames):
+    counts = frames["plates"].value_counts().sort_index()
+    fig, ax = plt.subplots(figsize=(7, 3.8))
+    bars = ax.bar(counts.index.astype(str), counts.values, color=ORANGE, width=0.6)
+    for b, v in zip(bars, counts.values, strict=True):
+        ax.text(b.get_x() + b.get_width() / 2, v, f"{v}\n({v / len(frames):.0%})", ha="center", va="bottom",
+                fontsize=10, color=TEXT)
+    ax.set_title("How many plates were detected in each frame")
+    ax.set_xlabel("Plates in a frame")
+    ax.set_ylabel("Number of frames")
+    ax.set_ylim(0, counts.max() * 1.25)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", visible=False)
+    fig.savefig(OUT / "plates_per_frame.png")
+    plt.close(fig)
