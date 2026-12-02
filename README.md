@@ -31,3 +31,18 @@ This project detects vehicle **license plates** in road video. The whole workflo
 | **3,448** | **94.9 %** of frames | **0.80** | **4** |
 
 🔗 **Kaggle notebook:** [yolov8-license-plate-detection](https://www.kaggle.com/code/ferozahmedds/yolov8-license-plate-detection)
+
+## 🧭 Project Journey
+
+| Step | Status |
+|---|:---:|
+| 1. Custom dataset creation in Roboflow | ✅ |
+| 2. License plate annotation and YOLO-format export | ✅ |
+| 3. YOLOv8 training with Ultralytics | ✅ |
+| 4. License plate detection on video | ✅ |
+| 5. Custom bounding box output | ✅ |
+| 6. Output analysis with graphs | ✅ |
+| 7. OCR: crop, read and show the plate text in a zoomed view | 🔜 next version |
+
+The project teaches the full object-detection workflow, starting from basic dataset preparation and moving
+toward training and video-based detection.
