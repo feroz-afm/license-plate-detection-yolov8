@@ -98,3 +98,76 @@ def size_vs_conf(det):
     leg.legend_handles[0].set_alpha(0.8)
     fig.savefig(OUT / "size_vs_confidence.png")
     plt.close(fig)
+
+
+def position_heatmap(det, video=None, w=1920, h=1080):
+    fig, ax = plt.subplots(figsize=(9.6, 5.4))
+    if video:
+        import cv2
+        cap = cv2.VideoCapture(video)
+        cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+        ok, frame = cap.read()
+        if ok:
+            ax.imshow(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), cmap="gray", extent=(0, w, h, 0), alpha=0.45)
+    hist, xe, ye = np.histogram2d(det["cx"], det["cy"], bins=[48, 27], range=[[0, w], [0, h]])
+    hist = np.ma.masked_where(hist == 0, hist)
+    im = ax.imshow(hist.T, extent=(0, w, h, 0), cmap="Oranges", alpha=0.85, interpolation="bilinear")
+    ax.set_xlim(0, w)
+    ax.set_ylim(h, 0)
+    ax.grid(False)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_title("Where plates appear in the frame")
+    cb = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.01)
+    cb.set_label("Detections")
+    cb.outline.set_visible(False)
+    fig.savefig(OUT / "position_heatmap.png")
+    plt.close(fig)
+
+
+def summary(det, frames, fps):
+    c = det["confidence"].dropna()
+    small = det[det["width"] < 80]["confidence"].median()
+    large = det[det["width"] >= 100]["confidence"].median()
+    s = {
+        "frames": int(len(frames)),
+        "fps": fps,
+        "duration_s": round(len(frames) / fps, 1),
+        "total_detections": int(len(det)),
+        "frames_with_detection_pct": round(100 * (frames["plates"] > 0).mean(), 1),
+        "avg_plates_per_frame": round(frames["plates"].mean(), 2),
+        "max_plates_in_frame": int(frames["plates"].max()),
+        "confidence_read": int(len(c)),
+        "confidence_mean": round(c.mean(), 3),
+        "confidence_median": round(c.median(), 3),
+        "confidence_ge_0_5_pct": round(100 * (c >= 0.5).mean(), 1),
+        "confidence_ge_0_8_pct": round(100 * (c >= 0.8).mean(), 1),
+        "box_width_median_px": int(det["width"].median()),
+        "box_height_median_px": int(det["height"].median()),
+        "median_conf_width_lt_80px": round(float(small), 3),
+        "median_conf_width_ge_100px": round(float(large), 3),
+    }
+    (RES / "summary.json").write_text(json.dumps(s, indent=2))
+    return s
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video", default=None)
+    ap.add_argument("--fps", type=float, default=30.0)
+    args = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
+    det = pd.read_csv(RES / "detections.csv")
+    frames = pd.read_csv(RES / "frames.csv")
+    timeline(frames, args.fps)
+    per_frame_distribution(frames)
+    confidence_hist(det)
+    size_vs_conf(det)
+    position_heatmap(det, args.video)
+    print(json.dumps(summary(det, frames, args.fps), indent=2))
+
+
+if __name__ == "__main__":
+    main()
