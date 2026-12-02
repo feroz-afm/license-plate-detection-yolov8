@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+runs/
+outputs/*
+!outputs/license_plate_detection_output.mp4
+data/
+data_fixed.yaml
+*.pt
+*.onnx
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
