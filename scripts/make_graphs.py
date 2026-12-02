@@ -1,0 +1,43 @@
+"""Create the analysis graphs from results/detections.csv and results/frames.csv.
+
+Usage:
+    python scripts/make_graphs.py
+    python scripts/make_graphs.py --video "outputs/license_plate_detection_output.mp4"
+
+The optional --video is only used as a dimmed background for the position heatmap.
+"""
+import argparse
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "results"
+OUT = ROOT / "assets" / "graphs"
+
+ORANGE, BLUE, MUTED, TEXT, GRID = "#f47230", "#257de0", "#9a9a9a", "#191919", "#e6e6e6"
+plt.rcParams.update({
+    "font.size": 11, "axes.edgecolor": GRID, "axes.labelcolor": "#555555", "xtick.color": "#555555",
+    "ytick.color": "#555555", "axes.titlecolor": TEXT, "axes.titleweight": "bold", "axes.titlelocation": "left",
+    "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
+    "grid.linewidth": 0.8, "legend.frameon": False, "savefig.dpi": 150, "savefig.bbox": "tight",
+})
+
+
+def timeline(frames, fps):
+    fig, ax = plt.subplots(figsize=(11, 3.8))
+    t = frames["time_s"]
+    ax.plot(t, frames["plates"], color=MUTED, linewidth=0.8, label="Plates in frame")
+    ax.plot(t, frames["plates"].rolling(int(fps), center=True, min_periods=1).mean(), color=ORANGE,
+            linewidth=2.2, label="1-second average")
+    ax.set_title("Detected license plates per frame")
+    ax.set_xlabel("Video time (s)")
+    ax.set_ylabel("Plates")
+    ax.set_yticks(range(int(frames["plates"].max()) + 1))
+    ax.set_xlim(0, t.max())
+    ax.legend(loc="upper right", ncol=2)
+    fig.savefig(OUT / "detections_timeline.png")
+    plt.close(fig)
