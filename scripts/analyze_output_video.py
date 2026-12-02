@@ -44,3 +44,37 @@ def read_confidence(frame, x, y, w, label_h):
         return None
     val = float(m[-1] if not m[-1].startswith(".") else "0" + m[-1])
     return val if 0.0 < val <= 1.0 else None
+
+
+def find_boxes(frame, min_area=150):
+    """Return (x1, y1, x2, y2, label_x, label_y, label_w, label_h) for every drawn detection."""
+    mask = yellow_mask(frame)
+    n, _, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+    out = []
+    for k in range(1, n):
+        x, y, w, h, area = stats[k]
+        if area < min_area or h < 20 or w < 20:
+            continue
+        comp = mask[y:y + h, x:x + w]
+        fill = comp.mean(axis=1)
+        top = int(np.argmax(fill > 0.5))                # first row of the solid label band
+        if fill[top] <= 0.5:
+            continue
+        below = np.where(fill[top + 15:] < 0.25)[0]     # label ends where the row fill drops
+        if len(below) == 0:
+            continue
+        label_h = 15 + int(below[0])
+        if label_h > 60:                                # too tall -> not a drawn label (e.g. yellow vehicle)
+            continue
+        y += top
+        h -= top
+        comp = comp[top:]
+        body = comp[label_h:]
+        cols = np.where(body.any(axis=0))[0]
+        if body.shape[0] < 6 or len(cols) == 0:
+            continue
+        interior = body[3:-3, cols[0] + 3:cols[-1] - 3]
+        if interior.size and interior.mean() > 0.35:   # filled blob, not a hollow box
+            continue
+        out.append((x + cols[0], y + label_h, x + cols[-1], y + h - 1, x, y, w, label_h))
+    return out
