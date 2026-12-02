@@ -77,3 +77,24 @@ def confidence_hist(det):
     ax.grid(axis="x", visible=False)
     fig.savefig(OUT / "confidence_histogram.png")
     plt.close(fig)
+
+
+def size_vs_conf(det):
+    d = det.dropna(subset=["confidence"])
+    fig, ax = plt.subplots(figsize=(8, 4.4))
+    ax.scatter(d["width"], d["confidence"], s=9, color=BLUE, alpha=0.18, linewidths=0, label="Detection")
+    bins = np.arange(40, d["width"].max() + 10, 10)
+    d = d.assign(b=pd.cut(d["width"], bins))
+    g = d.groupby("b", observed=True)["confidence"].agg(["median", "count"])
+    med = g[g["count"] >= 30]["median"]          # skip sparse bins (plates cut off at the frame edge)
+    mids = [iv.mid for iv in med.index]
+    ax.plot(mids, med.values, color=ORANGE, linewidth=2.4, marker="o", markersize=7,
+            markeredgecolor="white", markeredgewidth=2, label="Median per 10 px")
+    ax.set_title("Bigger (closer) plates get higher confidence")
+    ax.set_xlabel("Box width in pixels (1920×1080 video)")
+    ax.set_ylabel("Confidence")
+    ax.set_ylim(0.2, 1.0)
+    leg = ax.legend(loc="lower right")
+    leg.legend_handles[0].set_alpha(0.8)
+    fig.savefig(OUT / "size_vs_confidence.png")
+    plt.close(fig)
