@@ -60,3 +60,29 @@ toward training and video-based detection.
 
 These works confirm that YOLO detectors are a strong choice for real-time plate detection, and that OCR plus
 temporal voting are the natural next steps. Full comparison: [docs/RELATED_WORK.md](docs/RELATED_WORK.md)
+
+## 🧠 Methodology
+
+```mermaid
+flowchart LR
+    A[Collect images] --> B[Annotate plates<br/>Roboflow]
+    B --> C[Export YOLOv8<br/>train/valid/test]
+    C --> D[Fix data.yaml]
+    D --> E[Fine-tune YOLOv8m<br/>COCO weights]
+    E --> F[best.pt]
+    F --> G[Video inference<br/>conf 0.25]
+    G --> H[Custom yellow<br/>boxes + labels]
+    H --> I[H.264 video]
+    I --> J[Analysis<br/>+ graphs]
+```
+
+| Setting | Value |
+|---|---|
+| Base model | `yolov8m.pt` (COCO pretrained, transfer learning) |
+| Classes | 1, `license-plate` |
+| Epochs / image size / batch | 10 / 416 / 16 |
+| Hardware | Kaggle, NVIDIA Tesla T4 |
+| Inference | `conf=0.25`, frame by frame with OpenCV, then ffmpeg H.264 conversion |
+| Test video | 60 s highway clip, 1920×1080, 30 FPS (not used in training) |
+
+Details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md) · Dataset: [docs/DATASET.md](docs/DATASET.md)
