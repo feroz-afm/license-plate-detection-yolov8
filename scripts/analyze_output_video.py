@@ -78,3 +78,38 @@ def find_boxes(frame, min_area=150):
             continue
         out.append((x + cols[0], y + label_h, x + cols[-1], y + h - 1, x, y, w, label_h))
     return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video", default="outputs/license_plate_detection_output.mp4")
+    ap.add_argument("--out", default="results/detections.csv")
+    ap.add_argument("--frames-out", default="results/frames.csv")
+    args = ap.parse_args()
+
+    cap = cv2.VideoCapture(args.video)
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.out, "w", newline="") as fd, open(args.frames_out, "w", newline="") as ff:
+        det = csv.writer(fd)
+        det.writerow(["frame", "time_s", "x1", "y1", "x2", "y2", "width", "height", "cx", "cy", "confidence"])
+        frm = csv.writer(ff)
+        frm.writerow(["frame", "time_s", "plates"])
+        i = 0
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            i += 1
+            boxes = find_boxes(frame)
+            t = round((i - 1) / fps, 3)
+            frm.writerow([i, t, len(boxes)])
+            for x1, y1, x2, y2, lx, ly, lw, lh in boxes:
+                conf = read_confidence(frame, lx, ly, lw, lh)
+                det.writerow([i, t, x1, y1, x2, y2, x2 - x1, y2 - y1, (x1 + x2) // 2, (y1 + y2) // 2,
+                              "" if conf is None else conf])
+    print(f"Analysed {i} frames -> {args.out}, {args.frames_out}")
+
+
+if __name__ == "__main__":
+    main()
