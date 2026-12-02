@@ -86,3 +86,23 @@ flowchart LR
 | Test video | 60 s highway clip, 1920×1080, 30 FPS (not used in training) |
 
 Details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md) · Dataset: [docs/DATASET.md](docs/DATASET.md)
+
+## 📊 Results
+
+| Metric (output video) | Value |
+|---|---|
+| Frames analysed | 1,800 (60 s) |
+| Plate detections | 3,448 |
+| Frames with ≥ 1 plate | 94.9 % |
+| Average plates per frame | 1.92 (max 4) |
+| Confidence | mean 0.74, median 0.80 |
+| Detections with confidence ≥ 0.5 / ≥ 0.8 | 85 % / 52 % |
+| Median plate box | 98 × 51 px |
+
+| Several plates at once | Plates under headlights | Close-up |
+|---|---|---|
+| ![](assets/frames/frame_multi_plates.jpg) | ![](assets/frames/frame_headlights.jpg) | ![](assets/frames/frame_close_up.jpg) |
+
+> The uploaded notebook did not keep the Ultralytics training metrics (mAP, PR curve), so these numbers were
+> **measured from the output video** with [`scripts/analyze_output_video.py`](scripts/analyze_output_video.py).
+> The next training run with [`src/train.py`](src/train.py) saves and reports them.
