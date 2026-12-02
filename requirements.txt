@@ -1,0 +1,7 @@
+ultralytics>=8.0
+opencv-python>=4.8
+pyyaml>=6.0
+numpy
+pandas
+matplotlib>=3.7
+pytesseract      # only for scripts/analyze_output_video.py (also needs the tesseract-ocr system package)
