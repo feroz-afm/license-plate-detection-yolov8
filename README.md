@@ -16,3 +16,18 @@ output analysis.**
 <img src="assets/demo.gif" width="760" alt="License plate detection demo">
 
 </div>
+
+## 📌 Overview
+
+This project detects vehicle **license plates** in road video. The whole workflow was built from scratch:
+
+1. Collect images and annotate the plates in **Roboflow**.
+2. Fine-tune **YOLOv8m** on that custom dataset.
+3. Run the model on a highway video with a **custom box style**.
+4. Measure the output to understand where the model is strong and where it is weak.
+
+| 🎯 Detections | 🎞️ Coverage | 📈 Median confidence | 🚗 Max plates in one frame |
+|:---:|:---:|:---:|:---:|
+| **3,448** | **94.9 %** of frames | **0.80** | **4** |
+
+🔗 **Kaggle notebook:** [yolov8-license-plate-detection](https://www.kaggle.com/code/ferozahmedds/yolov8-license-plate-detection)
