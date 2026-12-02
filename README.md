@@ -120,3 +120,30 @@ A video that looks good does not prove the model is reliable. These graphs turn 
 | <img src="assets/graphs/position_heatmap.png" width="330"> | **Where** are plates found? | 98 % are in the lower half, along the two nearest lanes. | Distant traffic is a blind spot. Cropping to a region of interest would speed up inference and OCR on a fixed camera. |
 
 The full explanation of every graph is in [docs/RESULTS.md](docs/RESULTS.md).
+
+## ⚙️ Installation & Usage
+
+```bash
+git clone https://github.com/feroz-afm/license-plate-detection-yolov8.git
+cd license-plate-detection-yolov8
+pip install -r requirements.txt
+```
+
+```bash
+# 1. Fix the Roboflow data.yaml paths
+python src/prepare_data.py --dataset "path/to/License Plate Detection.v1-...yolov8" --out data_fixed.yaml
+
+# 2. Train (defaults from configs/train.yaml: yolov8m, 10 epochs, 416 px)
+python src/train.py --data data_fixed.yaml
+python src/train.py --data data_fixed.yaml --epochs 50 --imgsz 640      # recommended longer run
+
+# 3. Detect plates in a video (with a browser-playable H.264 copy)
+python src/predict_video.py --weights runs/license_plate_training/yolov8m_license_plate/weights/best.pt \
+    --source "License Plate Detection Test.mp4" --output outputs/my_output.mp4 --h264
+
+# 4. Analyse an output video and redraw the graphs
+python scripts/analyze_output_video.py --video outputs/license_plate_detection_output.mp4
+python scripts/make_graphs.py --video outputs/license_plate_detection_output.mp4
+```
+
+Prefer Kaggle? See [notebooks/README.md](notebooks/README.md).
