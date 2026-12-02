@@ -147,3 +147,36 @@ python scripts/make_graphs.py --video outputs/license_plate_detection_output.mp4
 ```
 
 Prefer Kaggle? See [notebooks/README.md](notebooks/README.md).
+
+## 🗂️ Project Structure
+
+```
+license-plate-detection-yolov8/
+├── notebooks/
+│   ├── yolov8-license-plate-detection.ipynb   # original Kaggle notebook
+│   └── README.md                              # how to run it on Kaggle
+├── src/
+│   ├── prepare_data.py       # fix Roboflow data.yaml paths
+│   ├── train.py              # fine-tune YOLOv8 and print mAP / P / R
+│   ├── predict_video.py      # video inference + ffmpeg H.264 copy
+│   └── draw.py               # yellow box + label style
+├── scripts/
+│   ├── analyze_output_video.py   # measure boxes and confidence in the output video
+│   └── make_graphs.py            # create the analysis graphs
+├── configs/train.yaml        # training and inference settings
+├── outputs/
+│   └── license_plate_detection_output.mp4   # final detection video (60 s, 1080p)
+├── results/
+│   ├── detections.csv        # one row per detection (box, size, confidence)
+│   ├── frames.csv            # plates per frame
+│   └── summary.json          # headline numbers
+├── assets/
+│   ├── demo.gif
+│   ├── frames/               # sample output frames
+│   └── graphs/               # analysis graphs
+├── docs/                     # dataset, methodology, related work, results
+├── requirements.txt
+├── CITATION.cff
+├── CHANGELOG.md
+└── LICENSE
+```
