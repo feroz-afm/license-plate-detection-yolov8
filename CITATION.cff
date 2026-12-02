@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "License Plate Detection with YOLOv8 on a Custom Roboflow Dataset"
+authors:
+  - family-names: Ahmed
+    given-names: Md Feroz
+type: software
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/feroz-afm/license-plate-detection-yolov8"
+keywords: [YOLOv8, license plate detection, Roboflow, object detection, computer vision, ALPR]
