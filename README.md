@@ -106,3 +106,17 @@ Details: [docs/METHODOLOGY.md](docs/METHODOLOGY.md) · Dataset: [docs/DATASET.md
 > The uploaded notebook did not keep the Ultralytics training metrics (mAP, PR curve), so these numbers were
 > **measured from the output video** with [`scripts/analyze_output_video.py`](scripts/analyze_output_video.py).
 > The next training run with [`src/train.py`](src/train.py) saves and reports them.
+
+## 📈 Graphs: Why They Were Made and How They Help
+
+A video that looks good does not prove the model is reliable. These graphs turn 1,800 frames into a few clear answers.
+
+| Graph | Question it answers | Finding | How it helps |
+|---|---|---|---|
+| <img src="assets/graphs/detections_timeline.png" width="330"> | Is detection **stable** over time? | Most drops last only a few frames. The longest gap (34–37 s) happens when nearby plates are hidden. | Shows **flicker**. A tracker (ByteTrack) would keep plates alive and allow OCR voting across frames. |
+| <img src="assets/graphs/plates_per_frame.png" width="330"> | How often is there a plate to read? | 95 % of frames have ≥ 1 plate, and 63 % have ≥ 2. | Proves multi-vehicle handling. It sets the OCR load at about 2 crops per frame. |
+| <img src="assets/graphs/confidence_histogram.png" width="330"> | How **sure** is the model? | Median 0.80, with a low tail: 15 % of boxes are below 0.5. | Helps choose thresholds. Only crops with confidence ≥ 0.6–0.7 should be sent to OCR. |
+| <img src="assets/graphs/size_vs_confidence.png" width="330"> | What is the **smallest reliable plate**? | Median confidence is 0.59 for plates under 80 px wide and 0.86 for plates 100 px or wider. | Small plates are the weak spot. Fix by training at 640 px and adding more distant plates. Skip OCR on crops under 80 px. |
+| <img src="assets/graphs/position_heatmap.png" width="330"> | **Where** are plates found? | 98 % are in the lower half, along the two nearest lanes. | Distant traffic is a blind spot. Cropping to a region of interest would speed up inference and OCR on a fixed camera. |
+
+The full explanation of every graph is in [docs/RESULTS.md](docs/RESULTS.md).
