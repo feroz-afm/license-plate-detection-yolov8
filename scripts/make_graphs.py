@@ -58,3 +58,22 @@ def per_frame_distribution(frames):
     ax.grid(axis="x", visible=False)
     fig.savefig(OUT / "plates_per_frame.png")
     plt.close(fig)
+
+
+def confidence_hist(det):
+    c = det["confidence"].dropna()
+    fig, ax = plt.subplots(figsize=(8, 3.8))
+    ax.hist(c, bins=np.arange(0.25, 1.0001, 0.05), color=ORANGE, edgecolor="white", linewidth=2)
+    med = c.median()
+    ax.axvline(med, color=TEXT, linewidth=1.2, linestyle="--")
+    ax.text(med, ax.get_ylim()[1] * 0.95, f"  median {med:.2f}", color=TEXT, va="top")
+    ax.axvline(0.25, color=MUTED, linewidth=1.2)
+    ax.text(0.255, ax.get_ylim()[1] * 0.80, "threshold\n0.25", color=MUTED, va="top", fontsize=9)
+    ax.set_title("Confidence of all detections")
+    ax.set_xlabel("Confidence score")
+    ax.set_ylabel("Detections")
+    ax.set_xlim(0.2, 1.0)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", visible=False)
+    fig.savefig(OUT / "confidence_histogram.png")
+    plt.close(fig)
