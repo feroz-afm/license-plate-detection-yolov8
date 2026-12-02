@@ -1,0 +1,13 @@
+[project]
+name = "license-plate-detection-yolov8"
+version = "1.0.0"
+description = "YOLOv8 license plate detection on a custom Roboflow dataset with video output and analysis"
+authors = [{ name = "Md Feroz Ahmed", email = "ferozahmedafm@gmail.com" }]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
